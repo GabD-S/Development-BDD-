@@ -19,9 +19,21 @@ class MoviesController < ApplicationController
   def create
     @movie = Movie.new(movie_params)
     if @movie.save
-      redirect_to movies_path, notice: 'Filme criado com sucesso.'
+      redirect_to movies_path, notice: 'Movie was successfully created.'
     else
       render :new, status: :unprocessable_entity
+    end
+  end
+
+  def search_tmdb
+    search_terms = params[:search_terms].to_s
+    movie = Movie.find_in_tmdb(search_terms)
+
+    if movie
+      movie.save!
+      redirect_to movies_path, notice: "#{movie.title} was added from TMDb."
+    else
+      redirect_to movies_path, alert: "'#{search_terms}' was not found in TMDb."
     end
   end
 

@@ -1,24 +1,17 @@
-# README
+# Development-BDD-
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+RottenPotatoes em Ruby on Rails com cenarios BDD implementados em Cucumber.
 
-Things you may want to cover:
+## Escopo da tarefa
 
-* Ruby version
+- Sad path da busca TMDb: filme inexistente redireciona para a home com mensagem de erro.
+- Cenario imperativo: criar dois filmes pela interface e ordenar por titulo.
+- Cenario declarativo: preparar dois filmes por tabela e ordenar por titulo.
 
-* System dependencies
+## Como executar
 
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```bash
+bundle install
+bin/rails db:migrate
+bundle exec cucumber --publish-quiet
+```

@@ -8,20 +8,20 @@
   <% end %>
 
   <p>
-    <%= f.label :title, 'Título' %><br>
+    <%= f.label :title, 'Title' %><br>
     <%= f.text_field :title %>
   </p>
   <p>
-    <%= f.label :rating, 'Classificação' %><br>
-    <%= f.text_field :rating %>
+    <%= f.label :rating, 'Rating' %><br>
+    <%= f.select :rating, %w[G PG PG-13 R NC-17] %>
   </p>
   <p>
-    <%= f.label :release_date, 'Data de Lançamento' %><br>
+    <%= f.label :release_date, 'Release Date' %><br>
     <%= f.date_field :release_date %>
   </p>
   <p>
-    <%= f.label :description, 'Descrição' %><br>
+    <%= f.label :description, 'Description' %><br>
     <%= f.text_area :description %>
   </p>
-  <p><%= f.submit %></p>
+  <p><%= f.submit 'Save Changes' %></p>
 <% end %>
